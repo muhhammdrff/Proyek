@@ -1,6 +1,8 @@
 import express from 'express';
 import authRoutes from './routes/authRoutes.js';
 import userRoutes from './routes/userRoutes.js';
+import  loginUser  from './controller/authController.js';
+import  postUser  from './controller/authController.js';
 
 const app = express();
 const PORT = 3000;
@@ -14,6 +16,8 @@ app.get('/', (req, res) => {
 
 app.use('/api/auth', authRoutes);
 app.use('/api/users', userRoutes);
+app.use('/api/post', postUser);
+app.use('/api/login', loginUser);
 
 app.listen(PORT, () => {
   console.log(`Server berjalan di http://localhost:${PORT}`);
