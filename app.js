@@ -11,13 +11,13 @@ app.use(express.json());
 
 // Cek apakah server berjalan
 app.get('/', (req, res) => {
-  res.json({ message: 'API Akun Login berjalan!' });
+  res.json({ message: 'API Akun Login berjalan!!!' });
 });
 
 app.use('/api/auth', authRoutes);
 app.use('/api/users', userRoutes);
-app.use('/api/post', postUser);
 app.use('/api/login', loginUser);
+app.use('/api/post', postUser);
 
 app.listen(PORT, () => {
   console.log(`Server berjalan di http://localhost:${PORT}`);
