@@ -9,7 +9,7 @@ app.use(express.json());
 
 // Cek apakah server berjalan
 app.get('/', (req, res) => {
-  res.json({ message: 'API Akun Login berjalan!' });
+  res.json({ message: 'API Akun Login berjalan!!!' });
 });
 
 app.use('/api/auth', authRoutes);
