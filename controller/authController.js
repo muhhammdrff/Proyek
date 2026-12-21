@@ -48,6 +48,5 @@ async function loginUser(req, res) {
     },
   });
 }
-
-
-export { postUser, loginUser  };
+// export
+export { postUser, loginUser };
