@@ -44,4 +44,16 @@ async function loginUser(req, res) {
     },
   });
 }
-export { postUser, loginUser };
+
+async function deleteUser(req, res) {
+  const { id } = req.params;
+  res.json({
+    success: true,
+    message: "Permintaan hapus data diproses",
+    data: {
+      id,
+      deleted: true,
+    },
+  });
+}
+export { postUser, loginUser, deleteUser };
