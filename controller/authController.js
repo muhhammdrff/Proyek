@@ -1,5 +1,7 @@
 import bcrypt from "bcrypt";
 import users from "../data/users.js";
+
+// fungsi post
 async function postUser(req, res) {
   const { id, nama, password } = req.body;
   const hashPass = await bcrypt.hash(password, 10);
@@ -15,6 +17,8 @@ async function postUser(req, res) {
     data: userBaru,
   });
 }
+
+// fungsi compare
 async function loginUser(req, res) {
   const { nama, password } = req.body;
   const user = users.find((u) => u.nama === nama);
@@ -45,6 +49,7 @@ async function loginUser(req, res) {
   });
 }
 
+// fungsi delete
 async function deleteUser(req, res) {
   const { id } = req.params;
   res.json({
