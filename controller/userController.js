@@ -1,9 +1,8 @@
-const bcrypt = require('bcrypt'); 
-const users = require('../data/users'); 
+import bcrypt from 'bcrypt';
+import users from '../data/users.js';
 
 // 1. GET Ambil semua user
 const getAllUsers = (req, res) => {
-  // Sembunyikan password saat mengirim data ke client
   const safeUsers = users.map(({ password, ...user }) => user);
   res.status(200).json({
     success: true,
@@ -18,11 +17,11 @@ const getUserById = (req, res) => {
   const user = users.find((u) => u.id == id);
 
   if (!user) {
-    return res.status(404).json({ 
-        success: false,
-        message: 'User tidak ditemukan',
-        data: null,
-     });
+    return res.status(404).json({
+      success: false,
+      message: 'User tidak ditemukan',
+      data: null,
+    });
   }
 
   const { password, ...safeUser } = user;
@@ -33,7 +32,7 @@ const getUserById = (req, res) => {
   });
 };
 
-// 3. PUT /users/:id 
+// 3. PUT /users/:id
 const updateUser = async (req, res) => {
   const { id } = req.params;
   const { name, email, password } = req.body;
@@ -41,13 +40,13 @@ const updateUser = async (req, res) => {
   const userIndex = users.findIndex((u) => u.id == id);
   if (userIndex === -1) {
     return res.status(404).json({
-        success: false, 
-        message: 'User tidak ditemukan',
-        data: null, 
+      success: false,
+      message: 'User tidak ditemukan',
+      data: null,
     });
   }
 
-  // Update data 
+  // Update data
   if (name) users[userIndex].name = name;
   if (email) users[userIndex].email = email;
 
@@ -65,31 +64,30 @@ const updateUser = async (req, res) => {
   });
 };
 
-// 4. DELETE /users/:id 
+// 4. DELETE /users/:id
 const deleteUser = (req, res) => {
   const { id } = req.params;
   const userIndex = users.findIndex((u) => u.id == id);
 
   if (userIndex === -1) {
-    return res.status(404).json({ 
-        success: false,
-        message: 'User tidak ditemukan',
-        data: null,
-     });
+    return res.status(404).json({
+      success: false,
+      message: 'User tidak ditemukan',
+      data: null,
+    });
   }
 
   users.splice(userIndex, 1);
-  res.status(200).json({ 
+  res.status(200).json({
     success: true,
     message: 'User berhasil dihapus',
     data: null,
- });
+  });
 };
 
-module.exports = {
+export {
   getAllUsers,
   getUserById,
   updateUser,
   deleteUser,
 };
-
