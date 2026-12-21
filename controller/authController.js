@@ -49,16 +49,5 @@ async function loginUser(req, res) {
   });
 }
 
-// fungsi delete
-async function deleteUser(req, res) {
-  const { id } = req.params;
-  res.json({
-    success: true,
-    message: "Permintaan hapus data diproses",
-    data: {
-      id,
-      deleted: true,
-    },
-  });
-}
-export { postUser, loginUser, deleteUser };
+
+export { postUser, loginUser  };
