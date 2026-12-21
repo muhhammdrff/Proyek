@@ -1,7 +1,7 @@
-const bcrypt = require('bcrypt'); // Sesuaikan jika pakai 'bcryptjs'
-const users = require('../data/users'); // Sesuaikan dengan nama file data di folder data/
+const bcrypt = require('bcrypt'); 
+const users = require('../data/users'); 
 
-// 1. GET /users (Ambil semua user)
+// 1. GET Ambil semua user
 const getAllUsers = (req, res) => {
   // Sembunyikan password saat mengirim data ke client
   const safeUsers = users.map(({ password, ...user }) => user);
@@ -12,7 +12,7 @@ const getAllUsers = (req, res) => {
   });
 };
 
-// 2. GET /users/:id (Ambil user berdasarkan ID)
+// 2. GET /users/:id
 const getUserById = (req, res) => {
   const { id } = req.params;
   const user = users.find((u) => u.id == id);
@@ -33,10 +33,10 @@ const getUserById = (req, res) => {
   });
 };
 
-// 3. PUT /users/:id (Update user + hash ulang jika ganti password)
+// 3. PUT /users/:id 
 const updateUser = async (req, res) => {
   const { id } = req.params;
-  const { name, email, password } = req.body; // Sesuaikan field dengan data Anda
+  const { name, email, password } = req.body;
 
   const userIndex = users.findIndex((u) => u.id == id);
   if (userIndex === -1) {
@@ -47,7 +47,7 @@ const updateUser = async (req, res) => {
     });
   }
 
-  // Update data dasar jika dikirim di body
+  // Update data 
   if (name) users[userIndex].name = name;
   if (email) users[userIndex].email = email;
 
@@ -65,7 +65,7 @@ const updateUser = async (req, res) => {
   });
 };
 
-// 4. DELETE /users/:id (Hapus user berdasarkan ID)
+// 4. DELETE /users/:id 
 const deleteUser = (req, res) => {
   const { id } = req.params;
   const userIndex = users.findIndex((u) => u.id == id);
