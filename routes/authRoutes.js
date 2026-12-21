@@ -9,4 +9,4 @@ router.post("/users", postUser);
 // kalau mau melakukan pengecekan kata sandi(hash.compare) gunakan endpoin /login
 router.post("/login", loginUser);
 
-export { router };
+export default router;
