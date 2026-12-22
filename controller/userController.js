@@ -1,4 +1,4 @@
-import  bcrypt  from "bcrypt";
+import bcrypt from "bcrypt";
 import { users } from "../data/users.js";
 
 // 1. GET /users (Ambil semua user)
@@ -34,7 +34,7 @@ async function getUserById(req, res) {
 // 3. PUT /users/:id (Update user + hash ulang kalau ganti password)
 async function updateUser(req, res) {
   const { id } = req.params;
-  const { nama, password } = req.body;
+  const { username, email, password } = req.body;
 
   const userIndex = users.findIndex((u) => u.id == id);
   if (userIndex === -1) {
@@ -45,8 +45,12 @@ async function updateUser(req, res) {
   }
 
   // Update nama jika dikirim di req.body
-  if (nama) {
-    users[userIndex].nama = nama;
+  if (username) {
+    users[userIndex].username = username;
+  }
+  
+  if (email) {
+    users[userIndex].email = email;
   }
 
   // Hash ulang HANYA JIKA ganti password
