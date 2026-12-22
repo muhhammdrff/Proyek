@@ -14,4 +14,4 @@ router.get("/:id", getUserById);
 router.put("/:id", updateUser);
 router.delete("/:id", deleteUser);
 
-export { router };
+export { router as userRoutes };

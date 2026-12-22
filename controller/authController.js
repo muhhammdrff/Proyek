@@ -1,4 +1,4 @@
-import { bcrypt } from "bcrypt";
+import  bcrypt  from "bcrypt";
 import { users } from "../data/users.js";
 
 // fungsi post
