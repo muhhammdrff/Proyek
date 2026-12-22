@@ -1,5 +1,5 @@
-import bcrypt from "bcrypt";
-import users from "../data/users.js";
+import { bcrypt } from "bcrypt";
+import { users } from "../data/users.js";
 
 // 1. GET /users (Ambil semua user)
 async function getAllUsers(req, res) {

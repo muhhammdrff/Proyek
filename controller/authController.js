@@ -1,9 +1,23 @@
-import bcrypt from "bcrypt";
-import users from "../data/users.js";
+import { bcrypt } from "bcrypt";
+import { users } from "../data/users.js";
 
 // fungsi post
 async function postUser(req, res) {
   const { id, nama, password } = req.body;
+  if (!id || !nama || !password) {
+    return res.status(400).json({
+      success: false,
+      message: "Id, Nama, Password harus di isi",
+    });
+  }
+
+  const sudahAda = users.find((e) => e.nama === nama || e.id === id);
+  if (sudahAda) {
+    return res.status(409).json({
+      success: false,
+      message: "Id atau Nama sudah terdaftar",
+    });
+  }
   const hashPass = await bcrypt.hash(password, 10);
   const userBaru = {
     id: id,

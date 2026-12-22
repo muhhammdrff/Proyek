@@ -1,7 +1,7 @@
-import { expres } from "express";
+import express from "express";
 import { postUser, loginUser } from "../controller/authController.js";
 
-const router = expres();
+const router = express();
 
 // kalau mau melakukan post gunakan endpoin /users
 router.post("/users", postUser);
