@@ -1,17 +1,17 @@
-import express from 'express';
+import express from "express";
 
 import {
   getAllUsers,
   getUserById,
   updateUser,
   deleteUser,
-} from '../controller/userController.js';
+} from "../controller/userController.js";
 
 const router = express.Router();
 
-router.get('/', getAllUsers);
-router.get('/:id', getUserById);
-router.put('/:id', updateUser);
-router.delete('/:id', deleteUser);
+router.get("/", getAllUsers);
+router.get("/:id", getUserById);
+router.put("/:id", updateUser);
+router.delete("/:id", deleteUser);
 
-export default router;
+export { router };
